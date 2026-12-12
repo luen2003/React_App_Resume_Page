@@ -1,4 +1,4 @@
-import React, { useId } from "react";
+import React from "react";
 import "./CircularText.css";
 
 const CircularText = ({
@@ -6,8 +6,6 @@ const CircularText = ({
 }) => {
   const radius = 180;
   const pathLength = 2 * Math.PI * radius;
-  const gradientId = useId();
-  const pathId = useId();
 
   return (
     <div className="circular-text-wrapper">
@@ -18,7 +16,7 @@ const CircularText = ({
       >
         <defs>
           <path
-            id={pathId}
+            id="circularTextPath"
             d="
               M 200 200 
               m -180 0
@@ -27,17 +25,10 @@ const CircularText = ({
             "
             fill="none"
           />
-          <linearGradient
-            id={gradientId}
-            gradientUnits="userSpaceOnUse"
-            x1="0"
-            y1="0"
-            x2="400"
-            y2="400"
-          >
+          <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#ff5a00" />
-            <stop offset="50%" stopColor="#ff2e63" />
-            <stop offset="100%" stopColor="#ff1493" />
+            <stop offset="50%" stopColor="#ff1493" />
+            <stop offset="100%" stopColor="#c026d3" />
           </linearGradient>
         </defs>
 
@@ -46,7 +37,8 @@ const CircularText = ({
           cy="200"
           r="180"
           fill="transparent"
-          stroke={`url(#${gradientId})`}
+          // stroke="#ff5a00"
+          stroke="url(#circleGradient)" 
           strokeWidth="38"
         />
 
@@ -56,7 +48,7 @@ const CircularText = ({
           dominantBaseline="middle"
         >
           <textPath
-            href={`#${pathId}`}
+            href="#circularTextPath"
             startOffset="0%"
             textLength={pathLength}
             lengthAdjust="spacing"
